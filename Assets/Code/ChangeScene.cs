@@ -19,6 +19,11 @@ public class ChangeScene : MonoBehaviour
         SceneManager.LoadScene(0);
     }
 
+    public void ChangeToShopScene()
+    {
+        SceneManager.LoadScene(2);
+    }
+
     // Update is called once per frame
     void Update()
     {

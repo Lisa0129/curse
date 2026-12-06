@@ -158,49 +158,61 @@ public class FlipSquare : MonoBehaviour
 
     public void Tool1()
     {
-        Tool1use = true;
+        gameManager = FindFirstObjectByType<GameManager>();
+        if (gameManager.Tool1Count > 0)
+        {
+            Tool1use = true;
+            gameManager.Tool1Count--;
+            gameManager.Tool1Text.text = gameManager.Tool1Count.ToString();
+        }
     }
 
     public void Tool2()
     {
-        List<int> wrongSquares = new List<int>();
-
-        // 找出所有錯誤的目標方塊
-        for (int i = 0; i < Goal.Length; i++)
+        gameManager = FindFirstObjectByType<GameManager>();
+        if (gameManager.Tool2Count > 0)
         {
-            if (Goal[i] != 2 && SquareState[i] != Goal[i])
+            List<int> wrongSquares = new List<int>();
+
+            // 找出所有錯誤的目標方塊
+            for (int i = 0; i < Goal.Length; i++)
             {
-                wrongSquares.Add(i);
+                if (Goal[i] != 2 && SquareState[i] != Goal[i])
+                {
+                    wrongSquares.Add(i);
+                }
             }
+
+            // 沒有錯誤方塊
+            if (wrongSquares.Count == 0)
+            {
+                Debug.Log("沒有需要修正的方塊");
+                return;
+            }
+
+            // 打亂順序
+            wrongSquares = wrongSquares
+                .OrderBy(x => Random.value)
+                .ToList();
+
+            // 最多修正3個
+            int fixCount = Mathf.Min(3, wrongSquares.Count);
+
+            for (int i = 0; i < fixCount; i++)
+            {
+                int index = wrongSquares[i];
+
+                FlipSquareNum = index;
+                UPorDown();
+
+
+                Debug.Log($"道具修正方塊：{index}");
+            }
+
+            CheckGoal();
+            gameManager.Tool2Count--;
+            gameManager.Tool2Text.text = gameManager.Tool2Count.ToString();
         }
-
-        // 沒有錯誤方塊
-        if (wrongSquares.Count == 0)
-        {
-            Debug.Log("沒有需要修正的方塊");
-            return;
-        }
-
-        // 打亂順序
-        wrongSquares = wrongSquares
-            .OrderBy(x => Random.value)
-            .ToList();
-
-        // 最多修正3個
-        int fixCount = Mathf.Min(3, wrongSquares.Count);
-
-        for (int i = 0; i < fixCount; i++)
-        {
-            int index = wrongSquares[i];
-
-            FlipSquareNum = index;
-            UPorDown();
-
-
-            Debug.Log($"道具修正方塊：{index}");
-        }
-
-        CheckGoal();
     }
 
     public void Flip() //翻轉方塊
@@ -455,6 +467,7 @@ public class FlipSquare : MonoBehaviour
         UPorDown();
         FlipSquareNum = ghostSquareNum + 6;
         UPorDown();
+        CheckGoal();
     }
 
     public void CheckGoal() //檢查是否達成目標

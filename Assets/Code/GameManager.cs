@@ -18,11 +18,24 @@ public class GameManager : MonoBehaviour
     public float ghostTime = 10f;
     public TextMeshProUGUI TimeText; //顯示剩餘時間的文字
     public bool isGhostTime = false; //是否進入怨靈時間
+    public GameObject LosePanel; //遊戲失敗面板
     public GameObject endGamePanel; //遊戲結束面板
+    public GameObject SeparationWall; //分隔牆
+    public GameObject ToolChoosePanel; //選擇道具面板
+    public int Tool1Count; //道具1數量
+    public int Tool2Count; //道具2數量
+    public int Tool3Count; //道具3數量
+    public TextMeshProUGUI Tool1CountText; //顯示道具1數量的文字
+    public TextMeshProUGUI Tool2CountText; //顯示道具2數量的文字
+    public TextMeshProUGUI Tool3CountText; //顯示道具3數量的文字
+    public TextMeshProUGUI Tool1Text; //顯示道具1的文字
+    public TextMeshProUGUI Tool2Text; //顯示道具2的文字
+    public TextMeshProUGUI Tool3Text; //顯示道具3的文字
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        NewRound();
+        ToolChoosePanel.SetActive(true);
+        //NewRound();
     }
 
     // Update is called once per frame
@@ -45,17 +58,46 @@ public class GameManager : MonoBehaviour
         }
     }
 
+    public void ToolChooseEnd()
+    {
+        ToolChoosePanel.SetActive(false);
+        Tool1Text.text = Tool1Count.ToString();
+        Tool2Text.text = Tool2Count.ToString();
+        Tool3Text.text = Tool3Count.ToString();
+        NewRound();
+    }
+
+    public void Tool1Choose()
+    {
+        Tool1Count++;
+        Tool1CountText.text = Tool1Count.ToString();
+    }
+
+    public void Tool2Choose()
+    {
+        Tool2Count++;
+        Tool2CountText.text = Tool2Count.ToString();
+    }
+
+    public void Tool3Choose()
+    {
+        Tool3Count++;
+        Tool3CountText.text = Tool3Count.ToString();
+    }
+
     IEnumerator BeforeNew()
     {
         yield return new WaitForSeconds(2f);
         flipSquare = FindFirstObjectByType<FlipSquare>();
         flipSquare.ReClean();
         TimeStop = false;
-        
+        SeparationWall.SetActive(false);
+
     }
 
     public void NewRound() //刷新
     {
+        SeparationWall.SetActive(true);
         Time.timeScale = 1f; //恢復遊戲
         TimeStop = true;
         endGamePanel.SetActive(false);
@@ -94,7 +136,7 @@ public class GameManager : MonoBehaviour
         {
             TimeLevel++;
         }
-        
+
     }
 
 
@@ -113,37 +155,65 @@ public class GameManager : MonoBehaviour
 
     public void endGame()
     {
+        LosePanel.SetActive(false);
+        Win = false;
         Debug.Log("Game Over");
         ThisPointText.text = point.ToString();
         endGamePanel.SetActive(true);
         Time.timeScale = 0f; //暫停遊戲
     }
 
+    public void LoseGame()
+    {
+        LosePanel.SetActive(true);
+        Time.timeScale = 0f; //暫停遊戲
+    }
+
+    public void GiveUp()//放棄
+    {
+        endGame();
+    }
+
     public void NextRound()//下一局
     {
         TimeLevel = 1; // 重置時間等級
         AddPoint();
-        NewRound();
+        Tool1Count = 0;
+        Tool2Count = 0;
+        Tool3Count = 0;
+        Tool1CountText.text = Tool1Count.ToString();
+        Tool2CountText.text = Tool2Count.ToString();
+        Tool3CountText.text = Tool3Count.ToString();
+        ToolChoosePanel.SetActive(true);
+        endGamePanel.SetActive(false);
+        //NewRound();
     }
 
 
 
     public void move()
     {
-        steps--;
-        stepsText.text = steps.ToString();
-        if (steps <= 0)
+        if (steps > 0)
         {
-            Win = false;
-            endGame();
+            steps--;
+            stepsText.text = steps.ToString();
+            if (steps <= 0)
+            {
+                LoseGame();
+            }
         }
     }
 
     public void Tool3()
     {
-        if (ghostTime > 0)
+        if (Tool3Count > 0)
         {
-            ghostTime = ghostTime + 5f;
+            if (ghostTime > 0)
+            {
+                ghostTime = ghostTime + 5f;
+                Tool3Count--;
+                Tool3Text.text = Tool3Count.ToString();
+            }
         }
     }
 }
