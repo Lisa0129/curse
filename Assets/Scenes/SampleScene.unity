@@ -6612,12 +6612,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0cd44c1031e13a943bb63640046fad76, type: 3}
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.CanvasScaler
-  m_UiScaleMode: 0
+  m_UiScaleMode: 1
   m_ReferencePixelsPerUnit: 100
   m_ScaleFactor: 1
-  m_ReferenceResolution: {x: 800, y: 600}
+  m_ReferenceResolution: {x: 1080, y: 1980}
   m_ScreenMatchMode: 0
-  m_MatchWidthOrHeight: 0
+  m_MatchWidthOrHeight: 0.5
   m_PhysicalUnit: 3
   m_FallbackScreenDPI: 96
   m_DefaultSpriteDPI: 96
@@ -8170,6 +8170,7 @@ GameObject:
   - component: {fileID: 1567520131}
   - component: {fileID: 1567520133}
   - component: {fileID: 1567520132}
+  - component: {fileID: 1567520134}
   m_Layer: 0
   m_Name: empty
   m_TagString: Untagged
@@ -8362,9 +8363,12 @@ MonoBehaviour:
   stepsText: {fileID: 2123674736}
   Win: 0
   ThisPointText: {fileID: 365625417}
+  GetFishText: {fileID: 1602313486}
+  GetFishCount: 0
   point: 0
   pointText: {fileID: 670663235}
   flipSquare: {fileID: 0}
+  dataManager: {fileID: 0}
   TimeStop: 0
   TimeLevel: 1
   ghostTime: 0
@@ -8520,6 +8524,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AudioManager
   bgm: {fileID: 1567520132}
+--- !u!114 &1567520134
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1567520126}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d59aca7439886464da3ec40e5a6450c3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DataManager
+  driedFish: 0
 --- !u!1 &1572624385
 GameObject:
   m_ObjectHideFlags: 0
@@ -10041,12 +10058,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0cd44c1031e13a943bb63640046fad76, type: 3}
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.CanvasScaler
-  m_UiScaleMode: 0
+  m_UiScaleMode: 1
   m_ReferencePixelsPerUnit: 100
   m_ScaleFactor: 1
-  m_ReferenceResolution: {x: 800, y: 600}
+  m_ReferenceResolution: {x: 1080, y: 1980}
   m_ScreenMatchMode: 0
-  m_MatchWidthOrHeight: 0
+  m_MatchWidthOrHeight: 0.5
   m_PhysicalUnit: 3
   m_FallbackScreenDPI: 96
   m_DefaultSpriteDPI: 96

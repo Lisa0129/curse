@@ -10,9 +10,12 @@ public class GameManager : MonoBehaviour
     public bool Win = false; //是否勝利
     //public int ThisPoint; //本局分數
     public TextMeshProUGUI ThisPointText; //顯示本局分數的文字
+    public TextMeshProUGUI GetFishText; //顯示獲得魚的文字
+    public int GetFishCount; //獲得魚的數量
     public int point; //分數
     public TextMeshProUGUI pointText; //顯示分數的文字
     public FlipSquare flipSquare;
+    public DataManager dataManager;
     public bool TimeStop; //是否暫停時間
     public int TimeLevel = 1; //時間等級
     public float ghostTime = 10f;
@@ -34,6 +37,8 @@ public class GameManager : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        dataManager = FindFirstObjectByType<DataManager>();
+        dataManager.LoadData();
         ToolChoosePanel.SetActive(true);
         //NewRound();
     }
@@ -144,7 +149,7 @@ public class GameManager : MonoBehaviour
     {
         if (Win)
         {
-            point = point + 100 + (steps * 2);
+            point = point + 25 + (steps * 1);
         }
         else
         {
@@ -159,7 +164,12 @@ public class GameManager : MonoBehaviour
         Win = false;
         Debug.Log("Game Over");
         ThisPointText.text = point.ToString();
+        GetFishCount = point / 100;
+        GetFishText.text = GetFishCount.ToString();
         endGamePanel.SetActive(true);
+        dataManager = FindFirstObjectByType<DataManager>();
+        dataManager.driedFish += GetFishCount;
+        dataManager.SaveData();
         Time.timeScale = 0f; //暫停遊戲
     }
 

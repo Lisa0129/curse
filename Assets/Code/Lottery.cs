@@ -17,13 +17,9 @@ public class Lottery : MonoBehaviour
     public void PlayLottery()
     {
         int randomNumber = Random.Range(1, 101);
-        if (randomNumber <= 10)
+        if (randomNumber <= 5)
         {
             Debug.Log("得到新衣服");
-        }
-        else if (randomNumber <= 40)
-        {
-            Debug.Log("得到新家具");
         }
         else
         {
